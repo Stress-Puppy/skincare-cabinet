@@ -1,50 +1,96 @@
-# 瓶瓶罐罐管理局 · Skincare Cabinet
+# Skincare Cabinet
 
-一个在本地运行的护肤品管理网站，使用原生 JavaScript、CSS 和 Python 标准库。
+**English** | [简体中文](README.zh-CN.md)
 
-## 运行
+A local skincare shelf for full-size products and samples. Keep product details, quantities, purchase costs, photos, and expiry dates together in your browser.
 
-需要 Python 3。下载仓库后运行：
+Built with vanilla JavaScript, CSS, and Python's standard library. No build step, cloud database, API key, or AI model download is required. The app interface currently uses Simplified Chinese.
+
+## Preview
+
+All screenshots use **fictional demo products and brands**. They are static previews; the app starts with an empty collection.
+
+### Your shelf at a glance
+
+An overview of products in use, unopened stock, upcoming expiry dates, and quick access to the import prompt.
+
+![Dashboard with fictional demo products](docs/previews/overview.png)
+
+### Browse your products
+
+Switch between compact vertical cards and horizontal cards. Search, filter, sort, and apply changes to multiple records.
+
+![Product library with fictional demo products](docs/previews/product-library.png)
+
+### Add and customize
+
+Upload a product image or provide an image URL, paste structured product information, and choose a cartoon illustration and color.
+
+![Product editor with fictional demo information](docs/previews/product-editor.png)
+
+## Quick start
+
+Install Python 3, clone this repository, then run:
 
 ```sh
+git clone https://github.com/Stress-Puppy/skincare-cabinet.git
+cd skincare-cabinet
 python3 serve.py --no-browser
 ```
 
-然后在浏览器打开 <http://127.0.0.1:4173>。macOS 也可双击 `启动护肤品网站.command`，启动后自行点击本地链接。无需安装前端依赖、AI 模型或配置 API Key。
+Open [http://127.0.0.1:4173](http://127.0.0.1:4173) in your browser. The server binds only to the local loopback address. Keep using the same address and browser to access your saved collection.
 
-## 功能
+On macOS, the included `.command` launcher provides the same startup command. It does not automatically open a browser.
 
-- 产品档案、图片文件上传和图片直链读取，支持离线查看已保存的图片。
-- 从 GPT 整理的文字或 JSON 提取字段，核对后单条或批量录入。
-- 正装和小样分区、数量、单件成本、AUD/CNY、获得来源图标。
-- 包装有效期和开封后使用期限、年月精度、搜索、筛选和排序。
-- 批量来源、分类和小样标记；同款重复录入时确认数量。
-- 中文产品卡片、完整中英文详情、横竖卡片布局。
-- 品牌入口及独立品牌页面、可选择和换色的卡通图案。
-- JSON 备份导入和导出。
+## Features
 
-## 数据边界
+- Separate shelves for full-size products and samples.
+- Product photos from uploaded files or image URLs, available offline after saving.
+- Single and batch entry from GPT-prepared text or JSON, with review before saving.
+- Quantities, unit costs in AUD or CNY, and gift-source icons.
+- Package expiry and period-after-opening tracking, including month-only dates.
+- Chinese product-card names with full bilingual names in product details.
+- Batch categorization, sample marking, and gift-source updates.
+- Duplicate detection with an explicit choice to add stock or keep the existing quantity.
+- Brand pages, selectable cartoon illustrations, color options, and layout choices.
+- JSON backup export and import.
 
-仓库仅包含应用代码、原创界面插画和合成测试用例。没有个人产品清单、实付价格、订单、库存、日期、照片、图片资料目录、备份或个人资料修正脚本。首次运行为空列表。
+## Data and privacy
 
-运行后新增的产品和图片存入当前浏览器的 IndexedDB，不上传到 GitHub。读取远程图片时，本地 Python 服务会请求所提供的图片地址。此公开版使用独立的数据库名称 `skincare-cabinet`，不会自动读取个人版本的数据库。
+This repository contains application code, interface illustrations, synthetic tests, and fictional preview images. It excludes personal product lists, purchase histories, receipts, personal product photos, backups, and user-specific correction scripts.
 
-品牌 Logo 的映射文件 `dist/brand-logos.json` 默认为空。可以自行增加本地 Logo 映射，格式为品牌名称对应 `{ "src": "brand-logos/example.svg", "alt": "品牌" }`；没有 Logo 时显示品牌文字。个人图片和本地批次目录已加入 `.gitignore`。通用的准备批次加载器仅保留 `example` 占位键，仓库不附带批次资料。
+Products and uploaded images are stored in the current browser's IndexedDB database, `skincare-cabinet`. Product records are not sent to GitHub. When importing an image URL, the local Python server requests that image from its source.
 
-## 检查
+Brand logos are optional. `dist/brand-logos.json` starts empty; brands without a logo use a text link. To add your own mapping:
 
-需要 Node.js 运行前端逻辑测试：
+```json
+{
+  "Example Brand": {
+    "src": "brand-logos/example.svg",
+    "alt": "Example Brand"
+  }
+}
+```
+
+The local photo and prepared-batch folders are ignored by Git. The prepared-batch loader retains only an `example` placeholder key, with no bundled product records.
+
+## Checks
+
+Node.js is needed only to run the frontend logic tests:
 
 ```sh
 node --test tests/*.test.mjs
 python3 -m unittest discover -s tests -p 'test_*.py'
 ```
 
-## 目录
+## Project structure
 
-- `dist/`：前端页面、样式与模块。
-- `serve.py`：本地服务器，固定监听 loopback 地址。
-- `remote_images.py`：图片读取与验证。
-- `tests/`：前端逻辑和图片服务测试。
+| Path | Purpose |
+| --- | --- |
+| `dist/` | Frontend pages, styles, and modules |
+| `serve.py` | Local HTTP server |
+| `remote_images.py` | Remote-image fetching and validation |
+| `tests/` | Frontend logic and image-service tests |
+| `docs/previews/` | Screenshots made with fictional demo entries |
 
-默认仅本地运行，不包含网站部署配置。
+The project runs locally by default. No hosted deployment is configured.
