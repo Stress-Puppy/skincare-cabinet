@@ -1,0 +1,28 @@
+# Personal data and credentials
+.env
+.env.*
+!.env.example
+/private/
+/data/
+/backups/
+/work/
+/dist/prepared-batches/
+/dist/product-images/
+/dist/brand-logos/*
+!/dist/brand-logos/README.md
+**/products.json
+*backup*.json
+*.db
+*.sqlite
+*.sqlite3
+*.heic
+*.HEIC
+*.zip
+# Local tooling and caches
+.DS_Store
+__pycache__/
+*.py[cod]
+node_modules/
+.venv/
+venv/
+*.log

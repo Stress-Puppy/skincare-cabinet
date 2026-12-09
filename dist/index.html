@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="mint">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#DFF1E7">
+  <meta name="description" content="我的瓶瓶罐罐管理局：上传护肤品照片与GPT整理的文字，记录有效期、开封日期和使用注意事项。">
+  <title>我的瓶瓶罐罐管理局</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=pink-blue-1">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview"><span class="brand-top"><span class="brand-mark">B<span>✦</span></span><span>我的</span></span><span class="brand-name">瓶瓶罐罐管理局</span><span class="brand-en">THE SKINCARE SHELF</span></a>
+      <div class="nav-caption">瓶罐营业中</div>
+      <nav class="nav-list" aria-label="主导航" id="navigation"></nav>
+      <div class="sidebar-note"><span class="note-sticker">✳</span><p>买都买了，<br>记得好好用。</p><small>让每一瓶，都有被记住。</small></div>
+      <div class="sidebar-bottom"><button class="nav-item" data-action="backup"><span data-icon="archive"></span>数据与备份</button></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><div class="breadcrumb">我的管理局 <span>/</span> <strong id="breadcrumb-title">我的护肤台</strong></div><div class="topbar-actions"><label class="sr-only" for="theme">配色风格</label><select class="theme-select" id="theme"><option value="mint">薄荷橙</option><option value="lilac">浅紫黄</option><option value="sky">天蓝桃</option></select><span class="storage-label" id="storage-status">保存在当前浏览器</span><span class="avatar" aria-label="Skincare">B</span></div></header>
+      <main class="main" id="main" tabindex="-1"><div class="loading-state">正在打开你的护肤台…</div></main>
+      <footer class="footer"><span>我的瓶瓶罐罐管理局</span><span>今天也有好好照顾自己 (｡•̀ᴗ-)✧</span></footer>
+    </div>
+  </div>
+  <dialog id="modal" class="dialog-panel wide" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

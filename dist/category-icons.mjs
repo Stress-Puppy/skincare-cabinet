@@ -1,0 +1,23 @@
+/** Category-to-art assignments confirmed by the user on 2030-01-01. */
+export const categoryIconIds = Object.freeze({
+  卸妆: 'A1',
+  洁面: 'A1',
+  爽肤水: 'A8',
+  精华: 'A3',
+  果油: 'A3',
+  面霜: 'A4',
+  眼霜: 'A5',
+  防晒: 'A6',
+  面膜: 'A7',
+  妆前乳: 'A5',
+  润唇膏: 'C1',
+  痘痘贴: 'B1',
+  身体乳: 'A4',
+  护手霜: 'A5',
+  身体香氛: 'A2',
+  除味喷雾: 'B8',
+  干发喷雾: 'A2',
+  发膜: 'A6',
+  护发喷雾: 'A2',
+  其他: 'A8',
+});
