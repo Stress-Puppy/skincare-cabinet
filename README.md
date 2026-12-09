@@ -8,25 +8,25 @@ Built with vanilla JavaScript, CSS, and Python's standard library. No build step
 
 ## Preview
 
-All screenshots use **fictional demo products and brands**. They are static previews; the app starts with an empty collection.
+Previews show **real products with Chinese names and product images**, with permission. Prices, quantities, acquisition sources, and dates are hidden. Only static screenshots are included; the app still starts with an empty collection.
 
 ### Your shelf at a glance
 
 An overview of products in use, unopened stock, upcoming expiry dates, and quick access to the import prompt.
 
-![Dashboard with fictional demo products](docs/previews/overview.png)
+![Dashboard with real product names and private fields hidden](docs/previews/overview.png)
 
 ### Browse your products
 
 Switch between compact vertical cards and horizontal cards. Search, filter, sort, and apply changes to multiple records.
 
-![Product library with fictional demo products](docs/previews/product-library.png)
+![Product library with real product images and private fields hidden](docs/previews/product-library.png)
 
 ### Add and customize
 
 Upload a product image or provide an image URL, paste structured product information, and choose a cartoon illustration and color.
 
-![Product editor with fictional demo information](docs/previews/product-editor.png)
+![Product editor with private fields hidden](docs/previews/product-editor.png)
 
 ## Quick start
 
@@ -57,7 +57,7 @@ On macOS, the included `.command` launcher provides the same startup command. It
 
 ## Data and privacy
 
-This repository contains application code, interface illustrations, synthetic tests, and fictional preview images. It excludes personal product lists, purchase histories, receipts, personal product photos, backups, and user-specific correction scripts.
+This repository contains application code, interface illustrations, synthetic tests, and selected product-preview screenshots. The screenshots are limited to authorized Chinese product names and product images; prices, quantities, acquisition sources, and dates are hidden. No product-record files, purchase histories, receipts, personal snapshots, backups, or user-specific correction scripts are included.
 
 Products and uploaded images are stored in the current browser's IndexedDB database, `skincare-cabinet`. Product records are not sent to GitHub. When importing an image URL, the local Python server requests that image from its source.
 
@@ -91,6 +91,6 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 | `serve.py` | Local HTTP server |
 | `remote_images.py` | Remote-image fetching and validation |
 | `tests/` | Frontend logic and image-service tests |
-| `docs/previews/` | Screenshots made with fictional demo entries |
+| `docs/previews/` | Product screenshots with private fields hidden |
 
 The project runs locally by default. No hosted deployment is configured.
