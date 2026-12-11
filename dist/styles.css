@@ -1030,3 +1030,15 @@ label.button { cursor: pointer; }
 .date-help-tooltip { position: absolute; z-index: 5; top: calc(100% + 8px); left: 0; width: min(280px, calc(100vw - 72px)); padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); box-shadow: 0 5px 18px #29476a18; color: var(--ink); font-size: 12px; font-weight: 400; line-height: 1.7; white-space: normal; visibility: hidden; opacity: 0; transition: opacity .12s; }
 .date-help-tooltip::before { content: ''; position: absolute; left: 0; right: 0; top: -9px; height: 9px; }
 .date-help-label:hover .date-help-tooltip, .date-help-label:focus-within .date-help-tooltip { visibility: visible; opacity: 1; }
+
+/* Inline editor help: keep guidance available without a separate text row. */
+.inline-help { display: inline-flex; align-items: center; flex: none; margin-left: 6px; vertical-align: middle; }
+.help-trigger { display: inline-grid; place-items: center; flex: none; width: 18px; height: 18px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--muted); font: 600 11px/1 system-ui, sans-serif; cursor: help; }
+.help-trigger:hover, .help-trigger:focus-visible { color: var(--accent); border-color: var(--accent); }
+.inline-help .help-tooltip { position: fixed; z-index: 150; display: block; width: max-content; max-width: 300px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); box-shadow: 0 5px 18px #29476a18; color: var(--ink); font-size: 12px; font-weight: 400; line-height: 1.7; letter-spacing: normal; white-space: normal; text-align: left; visibility: hidden; opacity: 0; }
+.inline-help.is-open .help-tooltip { visibility: visible; opacity: 1; }
+.field-heading, .preview-help-heading { display: flex; align-items: center; min-height: 21px; }
+.field-heading > label { color: var(--ink); font-size: .875rem; font-weight: 600; line-height: 1.5; }
+#image-download-status:empty { display: none; }
+
+@media (hover: none) { .inline-help .help-tooltip { pointer-events: none; } }

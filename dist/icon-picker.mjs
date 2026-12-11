@@ -1,3 +1,4 @@
+import { helpTip } from './help-tooltip.mjs';
 import { iconArt } from './illustrations.mjs';
 import { categoryIconIds } from './category-icons.mjs';
 import { parseIconColor, iconColorChoices } from './icon-colors.mjs';
@@ -20,11 +21,10 @@ export function iconPickerField(product = {}) {
   const value = isValidIconId(product.iconId) ? product.iconId : '';
   const color = parseIconColor(product.iconColor) || '';
   return `<section class="product-icon-picker" aria-labelledby="product-icon-title">
-    <div class="product-icon-heading"><strong id="product-icon-title">卡通缩略图</strong><span>为这瓶挑个小模样</span></div>
+    <div class="product-icon-heading"><div class="field-heading"><strong id="product-icon-title">卡通缩略图</strong>${helpTip('卡通缩略图', '为这瓶挑个小模样。默认跟随品类，也可以只替这一瓶换图案，不影响产品分类。', 'editor-icon-help')}</div></div>
     <input type="hidden" name="iconId" value="${value}">
     <input type="hidden" name="iconColor" value="${color}">
     <button class="product-icon-trigger" id="product-icon-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="product-icon-options"><span class="icon-trigger-preview"></span><span class="icon-trigger-label"></span><svg class="icon-picker-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></button>
-    <p class="help-text">默认跟随品类，也可以只替这一瓶换图案。</p>
     <div class="icon-color-picker" role="group" aria-labelledby="product-icon-color-title">
       <div class="icon-color-heading"><span id="product-icon-color-title">颜色</span><span class="icon-color-current"></span></div>
       <div class="icon-color-controls">
